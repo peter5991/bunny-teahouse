@@ -1,0 +1,72 @@
+[
+  {
+    "stage": 1,
+    "dish": "奶油的小点心",
+    "target": "bun",
+    "total": 5,
+    "reward": 32
+  },
+  {
+    "stage": 2,
+    "dish": "竹泉清茶",
+    "target": "cup",
+    "total": 9,
+    "reward": 165
+  },
+  {
+    "stage": 3,
+    "dish": "雏菊花茶",
+    "target": "flower",
+    "total": 12,
+    "reward": 220
+  },
+  {
+    "stage": 4,
+    "dish": "星空冷泡茶",
+    "target": "leaf",
+    "total": 14,
+    "reward": 270
+  },
+  {
+    "stage": 5,
+    "dish": "红梅小团子",
+    "target": "bun",
+    "total": 16,
+    "reward": 360
+  },
+  {
+    "stage": 6,
+    "dish": "胡萝卜面包",
+    "target": "carrot",
+    "total": 18,
+    "reward": 460
+  },
+  {
+    "stage": 7,
+    "dish": "竹露新茶",
+    "target": "leaf",
+    "total": 20,
+    "reward": 580
+  },
+  {
+    "stage": 8,
+    "dish": "寄往云端",
+    "target": "cup",
+    "total": 22,
+    "reward": 720
+  },
+  {
+    "stage": 9,
+    "dish": "花火甜茶",
+    "target": "flower",
+    "total": 24,
+    "reward": 980
+  },
+  {
+    "stage": 10,
+    "dish": "月圆小团子",
+    "target": "bun",
+    "total": 26,
+    "reward": 1050
+  }
+]

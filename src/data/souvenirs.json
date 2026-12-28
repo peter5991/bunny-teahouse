@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bookmark",
+    "name": "书签干花",
+    "story": "午睡醒来，夹在书里的小花还带着太阳的味道。",
+    "bunny": "milk",
+    "points": 30,
+    "reward": 25
+  },
+  {
+    "id": "ceramic",
+    "name": "陶釉小茶杯",
+    "story": "杯底有个小月亮，喝完茶才能看见。",
+    "bunny": "mist",
+    "points": 30,
+    "reward": 30
+  },
+  {
+    "id": "bucket",
+    "name": "小木浴桶",
+    "story": "焦糖亲手磨好桶沿，保证不会扎到爪子。",
+    "bunny": "malt",
+    "points": 30,
+    "reward": 35
+  },
+  {
+    "id": "charm",
+    "name": "纸灯挂饰",
+    "story": "挂在窗前，夜里也能认出回家的路。",
+    "bunny": "dot",
+    "points": 30,
+    "reward": 40
+  }
+]

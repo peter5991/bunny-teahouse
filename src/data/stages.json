@@ -1,0 +1,185 @@
+[
+  {
+    "id": 1,
+    "name": "初遇茶屋",
+    "intro": "云散开时，木台上多了两双小脚印。",
+    "end": "茶还没凉，雾雾已经把喜欢的那页翻给奶油看了。",
+    "props": [
+      "table",
+      "cushion",
+      "bean"
+    ],
+    "combos": [
+      "read"
+    ],
+    "cost": 0,
+    "mission": "feed",
+    "count": 1,
+    "label": "喂兔兔吃一次点心",
+    "fx": "petals"
+  },
+  {
+    "id": 2,
+    "name": "竹泉庭院",
+    "intro": "竹筒滴答响，循着水声来了两位新客人。",
+    "end": "灯影浮在水面上。斑斑说，它捞到了一颗小星星。",
+    "props": [
+      "bath",
+      "lantern",
+      "chair"
+    ],
+    "combos": [
+      "spa",
+      "rest"
+    ],
+    "cost": 80,
+    "mission": "boost",
+    "count": 1,
+    "label": "提升一次采茶倍率",
+    "fx": "bubbles"
+  },
+  {
+    "id": 3,
+    "name": "花圃甜点角",
+    "intro": "花盆里冒出了新芽，今天的甜点会是什么味道？",
+    "end": "奶油闻了又闻，还是舍不得吃掉最顶上的草莓。",
+    "props": [
+      "flowers",
+      "cake"
+    ],
+    "combos": [
+      "picnic"
+    ],
+    "cost": 120,
+    "mission": "gift",
+    "count": 1,
+    "label": "收到第一份常客回礼",
+    "fx": "petals"
+  },
+  {
+    "id": 4,
+    "name": "屋顶观星台",
+    "intro": "斑斑借来一张星图，想在屋顶找一对长耳朵。",
+    "end": "原来天上的兔子也在看我们呀。",
+    "props": [
+      "scope",
+      "atlas"
+    ],
+    "combos": [
+      "stars"
+    ],
+    "cost": 190,
+    "mission": "helper",
+    "count": 1,
+    "label": "请兔兔帮忙采茶",
+    "fx": "stars"
+  },
+  {
+    "id": 5,
+    "name": "梅林温泉",
+    "intro": "山上第一朵梅花开了，泉边的石头还是暖的。",
+    "end": "数到第七片花瓣，奶油已经睡着了。",
+    "props": [
+      "plum",
+      "pool"
+    ],
+    "combos": [
+      "plums"
+    ],
+    "cost": 270,
+    "mission": "brush",
+    "count": 3,
+    "label": "累计为兔兔刷毛 3 次",
+    "fx": "plum"
+  },
+  {
+    "id": 6,
+    "name": "烘焙小灶",
+    "intro": "焦糖打算试着做一炉和云一样轻的面包。",
+    "end": "第一炉的香气飘到了隔壁岛，还带回来一封订餐信。",
+    "props": [
+      "oven",
+      "bread"
+    ],
+    "combos": [
+      "bake"
+    ],
+    "cost": 360,
+    "mission": "upgrade",
+    "count": 2,
+    "label": "累计精修家具 2 次",
+    "fx": "flour"
+  },
+  {
+    "id": 7,
+    "name": "竹林书阁",
+    "intro": "竹影一晃一晃，书架上多出了一本空白的日记。",
+    "end": "今天的故事从一阵风开始。雾雾认真写下了每个人的名字。",
+    "props": [
+      "shelf",
+      "bamboo"
+    ],
+    "combos": [
+      "library"
+    ],
+    "cost": 470,
+    "mission": "gift",
+    "count": 2,
+    "label": "收集 2 份常客回礼",
+    "fx": "bamboo"
+  },
+  {
+    "id": 8,
+    "name": "云海邮局",
+    "intro": "云朵顺风飘向很远的地方，捎上我们的问候吧。",
+    "end": "斑斑在信封角落盖了一枚爪印，收信人写的是你。",
+    "props": [
+      "desk",
+      "post"
+    ],
+    "combos": [
+      "postcard"
+    ],
+    "cost": 600,
+    "mission": "photos",
+    "count": 1,
+    "label": "拍一张茶屋照片",
+    "fx": "letters"
+  },
+  {
+    "id": 9,
+    "name": "四季祭典",
+    "intro": "鼓点从小路那头传来，摊主给兔兔留了第一份鲷鱼烧。",
+    "end": "咚，咚，咚。大家的脚丫都跟着鼓点跳起来了。",
+    "props": [
+      "drum",
+      "stall"
+    ],
+    "combos": [
+      "festival"
+    ],
+    "cost": 800,
+    "mission": "boost",
+    "count": 3,
+    "label": "将采茶倍率升至 3 级",
+    "fx": "lights"
+  },
+  {
+    "id": 10,
+    "name": "满月大茶会",
+    "intro": "一张长桌，四张请柬，还有一轮越来越圆的月亮。",
+    "end": "云把月光送进杯里。明天一睁眼，大家还会在老地方等你。",
+    "props": [
+      "gate",
+      "feast"
+    ],
+    "combos": [
+      "moon"
+    ],
+    "cost": 1060,
+    "mission": "gift",
+    "count": 4,
+    "label": "收齐四只兔兔的回礼",
+    "fx": "moon"
+  }
+]

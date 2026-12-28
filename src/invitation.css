@@ -1,0 +1,35 @@
+.local-state{margin:3cqw auto 0;text-align:center;color:#785439}
+.local-state strong{font-size:.94em;display:block;color:#587139;font-variant-numeric:tabular-nums}
+.local-state strong.failed{color:#a43f28}
+.local-state small{display:block;margin-top:.25em}
+#sheet .invite-row{background:linear-gradient(140deg,#fff6d6,#ffe9b3);padding-block:1.65cqw;gap:1.8cqw}
+.invite-row img{width:9cqw;height:8cqw}
+.invite-row svg{margin-left:auto}
+#sheet[data-type=invite]{margin:auto 1.6cqw}
+.invite{text-align:center}
+.invite-top{display:flex;justify-content:center;align-items:center;gap:3cqw;margin:1cqw 0 3.6cqw}
+.invite-top img{height:18cqw}
+.invite-top span{font:5.4cqw/1.2 var(--title);color:#703e26}
+.invite-top span small{display:block;font:600 3.3cqw/1.35 var(--font);color:#687942;margin-top:1.5cqw}
+.invite-code{display:block;width:min(51cqw,29dvh);aspect-ratio:1;min-width:130px;border-radius:3.6cqw;
+  border:.4cqw solid #d1a463;background:white;margin:0 auto 3.7cqw;box-shadow:0 .8cqw #f2dfb9;
+  image-rendering:pixelated;pointer-events:auto;-webkit-touch-callout:default}
+.invite input{display:block;width:100%;font:500 3.39cqw/1.45 var(--font);color:#59391f;text-align:center;
+  padding:1.5cqw .4cqw;border-radius:2cqw;border:1px dashed #caa467;background:#fffdf3;
+  user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+.invite .tip{margin:2.5cqw 0;line-height:1.55}
+.invite .buttons button{padding-inline:1cqw}
+@media(max-height:530px) and (orientation:landscape){
+  #sheet[data-type=invite]{margin:auto;width:min(88vw,590px);max-width:92vw;flex-shrink:0;font-size:13px}
+  #veil:has(#sheet[data-type=invite]){padding-inline:4vw}
+  .invite{display:grid;grid-template-columns: minmax(130px,1fr) 1.8fr;align-items:center;column-gap:4cqw}
+  .invite-code{grid-column:1;grid-row:1/5;width:min(100%,49dvh);margin:0}
+  .invite-top{margin:0 0 2cqw}
+  .invite-top img{height:13cqw}
+  .invite-top span{font-size:clamp(14px,5cqw,21px)}
+  .invite-top span small{font-size:11px;margin-top:.6cqw}
+  .invite input{font-size:clamp(10px,2.95cqw,14px)}
+  .invite .tip{font-size:11px}
+  .invite .buttons{margin-top:0}
+  .invite .buttons button{font-size:12px}
+}

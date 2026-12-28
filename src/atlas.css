@@ -1,0 +1,140 @@
+.atlas {
+  container: atlas / inline-size;
+  max-width: 580px;
+  margin-inline: auto;
+  font-size: clamp(13px, 1em, 17px);
+}
+.atlas small { font-size: max(11px, .87em) }
+.atlas-head, .atlas-receipt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4em;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.atlas-head span { font-weight: 700; color: var(--warm) }
+.atlas-head b { color: #577336; font: 1.8em/1 var(--title); vertical-align: -.05em }
+.atlas-head .mini { min-height: 38px; padding: .28em .85em .28em .44em }
+.atlas-head img, .atlas-actions .buttons img { width: 1.95em; height: 1.95em }
+.atlas .atlas-hint { font-size: .94em; line-height: 1.65; margin: .7em 0 .85em }
+.atlas-page {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3.4cqw 1cqw;
+  padding-block: 3.8cqw;
+  border-block: 1.5px dashed #b57d4959;
+}
+.atlas-stop { flex-direction: column; gap: .48em; min-width: 0 }
+.atlas-stop b { font-size: clamp(11px, 3.4cqw, 15px); line-height: 1.4; color: #795534 }
+.atlas-seal {
+  display: block;
+  width: min(96%, 91px);
+  aspect-ratio: 1;
+  position: relative;
+}
+.atlas-seal img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: .72;
+  filter: saturate(.5) sepia(.15);
+}
+.atlas-seal i {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: max(16px, 32%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #925124;
+  background: #fff3cf;
+  border: 1px solid #bb8756;
+  box-shadow: 0 1px 2px #834c2a35;
+}
+.atlas-seal svg { width: 72%; height: 72%; stroke-width: 3.5 }
+.atlas-stop.collected img { opacity: 1; filter: drop-shadow(0 2px 1px #8a4f3738) }
+.atlas-stop.collected i { color: white; background: #66863c; border-color: #fffbe6 }
+.atlas-stop.collected b { color: #4f682f }
+.atlas-gift {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: .75em;
+  margin-top: .95em;
+  padding: .6em .85em;
+  text-align: left;
+  background: linear-gradient(110deg, #f6dfd7, #fbeccd);
+  border: 1px solid #deb59c;
+  border-radius: 1em;
+}
+.atlas-gift img { width: 3.3em; height: 3.3em; rotate: -8deg }
+.atlas-gift span { flex: 1; color: #814b43; line-height: 1.45 }
+.atlas-gift small { display: block; font-weight: 500; margin-top: .13em }
+button.atlas-gift { box-shadow: 0 2px #ca9167; border-color: #cb9368 }
+
+.atlas-card {
+  background: #fffef3;
+  border: 1px solid #ddb684;
+  border-radius: .8em;
+  box-shadow: 0 .2em 0 #eed099, 0 .42em .75em #8856291c;
+  padding: .55em;
+  min-width: 0;
+}
+.atlas-photo { display: block; width: 100%; aspect-ratio: 2; border-radius: .48em; overflow: hidden }
+.atlas-card header { position: relative; padding: .85em 28% .1em .55em }
+.atlas-card h3 { font: 1.35em/1.25 var(--title); margin: .24em 0 0 }
+.atlas-imprint {
+  position: absolute;
+  width: min(27%, 105px);
+  right: .25em;
+  top: 0;
+  translate: 0 -40%;
+  rotate: 8deg;
+  filter: drop-shadow(0 2px 2px #61311955);
+}
+.atlas-card p {
+  margin: .65em .55em;
+  padding: 0;
+  line-height: 1.92;
+  background: repeating-linear-gradient(transparent 0 calc(1.92em - 1px), #dfb58454 0 1.92em);
+}
+.atlas .atlas-card p:last-child { margin-bottom: .62em }
+.atlas-actions { margin-top: .9em }
+.atlas-actions .row-link { min-height: 38px; color: #784621 }
+.atlas-actions .buttons { gap: .7em; margin-top: .72em; flex-wrap: wrap }
+.atlas-actions .buttons button { min-height: 42px; padding: .44em .6em; border-radius: 1em }
+.atlas-actions .buttons small { text-align: center }
+.atlas-actions .atlas-gift { margin-top: .35em }
+
+@container atlas (max-width: 306px) {
+  .atlas .atlas-hint { margin: .55em 0; line-height: 1.5 }
+  .atlas-page { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .32em .5em; padding-block: .62em }
+  .atlas-stop { flex-direction: row; justify-content: flex-start; gap: .5em; min-height: 44px }
+  .atlas-seal { flex: none; width: min(37%, 42px) }
+  .atlas-stop b { text-align: left; font-size: 12px }
+  .atlas-gift { gap: .55em; padding: .55em; margin-top: .7em }
+  .atlas-gift img { width: 2.9em; height: 2.9em }
+}
+@media (orientation: landscape) and (max-height: 570px) {
+  @container atlas (min-width: 455px) {
+    .atlas-detail { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(172px, 1fr); gap: 1em }
+    .atlas-actions { margin: auto 0 }
+    .atlas-actions .atlas-receipt, .atlas-actions .buttons { flex-direction: column; gap: .42em }
+    .atlas-actions .buttons button { width: 100% }
+    .atlas-actions .atlas-gift { padding: .45em; gap: .4em }
+    .atlas-actions .atlas-gift img { width: 2.2em; height: 2.2em }
+    .atlas-actions .atlas-gift small { display: none }
+    .atlas-page { padding-block: .7em; row-gap: .8em }
+    .atlas-seal { width: 3.5em }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .atlas-imprint { animation: atlas-stamp .32s ease-out }
+  @keyframes atlas-stamp {
+    from { opacity: .3; transform: scale(1.26) }
+    75% { transform: scale(.94) }
+  }
+}

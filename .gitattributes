@@ -1,0 +1,10 @@
+* text=auto eol=lf
+/index.html -text
+/public/** -text
+/docs/** -text
+*.webp binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+*.mp3 binary
+*.wav binary

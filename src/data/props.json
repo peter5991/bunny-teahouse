@@ -1,0 +1,218 @@
+[
+  {
+    "id": "table",
+    "name": "小木茶桌",
+    "cost": 0,
+    "rate": 0.35,
+    "width": 121,
+    "stage": 1,
+    "currency": "carrot"
+  },
+  {
+    "id": "cushion",
+    "name": "阅读黄软垫",
+    "cost": 0,
+    "rate": 0.3,
+    "width": 124,
+    "stage": 1,
+    "currency": "carrot"
+  },
+  {
+    "id": "bean",
+    "name": "蓝软豆袋枕",
+    "cost": 65,
+    "rate": 0.55,
+    "width": 127,
+    "stage": 1,
+    "currency": "carrot"
+  },
+  {
+    "id": "bath",
+    "name": "竹泉泡澡盆",
+    "cost": 92,
+    "rate": 0.62,
+    "width": 129,
+    "stage": 2,
+    "currency": "carrot"
+  },
+  {
+    "id": "lantern",
+    "name": "祈愿灯笼柱",
+    "cost": 78,
+    "rate": 0.48,
+    "width": 82,
+    "stage": 2,
+    "currency": "carrot"
+  },
+  {
+    "id": "chair",
+    "name": "暖阳木躺椅",
+    "cost": 90,
+    "rate": 0.65,
+    "width": 113,
+    "stage": 2,
+    "currency": "carrot"
+  },
+  {
+    "id": "flowers",
+    "name": "雏菊花圃",
+    "cost": 120,
+    "rate": 0.75,
+    "width": 105,
+    "stage": 3,
+    "currency": "carrot"
+  },
+  {
+    "id": "cake",
+    "name": "云朵甜品架",
+    "cost": 155,
+    "rate": 0.89,
+    "width": 100,
+    "stage": 3,
+    "currency": "carrot"
+  },
+  {
+    "id": "scope",
+    "name": "观星望远镜",
+    "cost": 185,
+    "rate": 1.1,
+    "width": 112,
+    "stage": 4,
+    "currency": "carrot"
+  },
+  {
+    "id": "atlas",
+    "name": "深蓝星图",
+    "cost": 160,
+    "rate": 1,
+    "width": 116,
+    "stage": 4,
+    "currency": "carrot"
+  },
+  {
+    "id": "plum",
+    "name": "红梅盆景",
+    "cost": 210,
+    "rate": 1.3,
+    "width": 123,
+    "stage": 5,
+    "currency": "carrot"
+  },
+  {
+    "id": "pool",
+    "name": "山石暖泉",
+    "cost": 245,
+    "rate": 1.55,
+    "width": 139,
+    "stage": 5,
+    "currency": "carrot"
+  },
+  {
+    "id": "oven",
+    "name": "蜂蜜窑炉",
+    "cost": 325,
+    "rate": 1.9,
+    "width": 121,
+    "stage": 6,
+    "currency": "carrot"
+  },
+  {
+    "id": "bread",
+    "name": "藤编面包篮",
+    "cost": 250,
+    "rate": 1.5,
+    "width": 104,
+    "stage": 6,
+    "currency": "carrot"
+  },
+  {
+    "id": "shelf",
+    "name": "栗木书架",
+    "cost": 410,
+    "rate": 2.3,
+    "width": 124,
+    "stage": 7,
+    "currency": "carrot"
+  },
+  {
+    "id": "bamboo",
+    "name": "青瓷翠竹",
+    "cost": 330,
+    "rate": 2,
+    "width": 94,
+    "stage": 7,
+    "currency": "carrot"
+  },
+  {
+    "id": "desk",
+    "name": "羽毛笔书桌",
+    "cost": 445,
+    "rate": 2.65,
+    "width": 120,
+    "stage": 8,
+    "currency": "carrot"
+  },
+  {
+    "id": "post",
+    "name": "红漆邮筒",
+    "cost": 390,
+    "rate": 2.45,
+    "width": 92,
+    "stage": 8,
+    "currency": "carrot"
+  },
+  {
+    "id": "drum",
+    "name": "祭典大鼓",
+    "cost": 550,
+    "rate": 3.2,
+    "width": 110,
+    "stage": 9,
+    "currency": "carrot"
+  },
+  {
+    "id": "stall",
+    "name": "鲷鱼烧摊",
+    "cost": 620,
+    "rate": 3.6,
+    "width": 130,
+    "stage": 9,
+    "currency": "carrot"
+  },
+  {
+    "id": "gate",
+    "name": "满月花门",
+    "cost": 840,
+    "rate": 4.5,
+    "width": 146,
+    "stage": 10,
+    "currency": "carrot"
+  },
+  {
+    "id": "feast",
+    "name": "团圆茶席",
+    "cost": 960,
+    "rate": 5.5,
+    "width": 142,
+    "stage": 10,
+    "currency": "carrot"
+  },
+  {
+    "id": "cat",
+    "name": "贪睡小猫",
+    "cost": 45,
+    "rate": 0.4,
+    "width": 99,
+    "stage": 2,
+    "currency": "tea"
+  },
+  {
+    "id": "sunflower",
+    "name": "向日葵",
+    "cost": 75,
+    "rate": 0.5,
+    "width": 92,
+    "stage": 4,
+    "currency": "tea"
+  }
+]
