@@ -1,0 +1,118 @@
+/* Included in index.html so even a stalled module gets an illustrated cover. */
+html{background:#ffebc5}
+#tea-opening,#tea-opening *{box-sizing:border-box}
+#tea-opening{
+  --ink:#62361e;--progress:0%;--art-size:min(88vw,61vh,392px);
+  position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  overflow:hidden;isolation:isolate;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:#ffe0b6 var(--sky) center / 100% 100% no-repeat;
+  color:var(--ink);font:16px/1.4 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  text-align:center;-webkit-text-size-adjust:100%
+}
+@supports(height:100dvh){#tea-opening{--art-size:min(88vw,61dvh,392px)}}
+#tea-opening::before,#tea-opening::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#tea-opening::before{background:radial-gradient(ellipse closest-side,#fff9ddc9,#fff1d32b 95%,transparent)}
+@media(max-aspect-ratio:6/5){
+  #tea-opening{background-size:cover}
+  #tea-opening::before,#tea-opening::after{
+    --side:left;
+    --corners:radial-gradient(ellipse 57vw 27vw at var(--side) top,#000 58%,transparent),
+      radial-gradient(ellipse 41vw 18vw at var(--side) bottom,#000 55%,transparent);
+    background:var(--sky) var(--side) top / 160% auto no-repeat,var(--sky) var(--side) bottom / 160% auto no-repeat;
+    -webkit-mask-image:var(--corners);mask-image:var(--corners)
+  }
+  #tea-opening::after{--side:right}
+}
+.tea-welcome{width:var(--art-size);margin-bottom:2vh}
+.tea-name h1{
+  background:var(--tea-title) center / contain no-repeat;
+  width:88%;aspect-ratio:406/128;overflow:hidden;font-size:0;
+  margin:0 auto;filter:drop-shadow(0 4px 0 #b5703b31)
+}
+.tea-name>div{
+  display:flex;align-items:center;justify-content:center;gap:.8em;
+  margin-top:1.6%;color:#4d672e;letter-spacing:.34em;font-weight:800;
+  font-size:clamp(14px,calc(var(--art-size)*.052),22px);
+  text-shadow:0 1px 0 #fffada,0 0 7px #fff8dd
+}
+.tea-name i{display:block;width:2.8em;height:2px;background:linear-gradient(90deg,transparent,#9a6d37);position:relative}
+.tea-name i+i{transform:scaleX(-1);margin-left:-.34em}
+.tea-name i:after{content:"";position:absolute;width:.36em;height:.36em;background:#9a6d37;transform:translateY(-50%) rotate(45deg);right:0;top:50%}
+.tea-cloud{
+  width:100%;aspect-ratio:340/220;position:relative;margin:6% auto 5.5%;
+  filter:drop-shadow(0 8px 5px #aa642d24);animation:tea-float 3.4s ease-in-out infinite
+}
+.tea-cloud>*{position:absolute;display:block}
+.tea-cloud>svg{bottom:0;left:0;width:100%}
+.tea-mist{left:47%;bottom:26%;width:34%;height:73%}
+.tea-mist i{position:absolute;inset:0;background:center bottom / contain no-repeat;opacity:0;animation:tea-sip 3.3s steps(1,end) infinite}
+.tea-mist i:first-child{background-image:var(--mist-ready);opacity:1}
+.tea-mist i:nth-child(2){background-image:var(--mist-action);animation-name:tea-drink}
+.tea-mist i:nth-child(3){background-image:var(--mist-done);animation-name:tea-smile}
+.tea-table{left:18%;bottom:23%;width:34%;aspect-ratio:293/255;background:var(--table) center bottom /contain no-repeat}
+.tea-table i{position:absolute;bottom:86%;left:54%;width:11%;height:40%;opacity:0;
+  border-left:3px solid #fffdf0;border-radius:50%;filter:drop-shadow(0 1px 1px #b6826f36);
+  animation:tea-steam 2.6s ease-out infinite}
+.tea-table i+i{bottom:62%;left:23%;animation-delay:-1.5s}
+.tea-table i+i+i{bottom:43%;left:45%;animation-delay:-.6s}
+.tea-flower{background:var(--blossom) center / contain no-repeat;width:10%;aspect-ratio:1;bottom:16%;right:17%;rotate:14deg}
+.tea-twinkle{width:5.3%;aspect-ratio:1;background:#fffdf0;clip-path:polygon(50% 0,62% 37%,96% 50%,61% 63%,50% 100%,39% 63%,4% 50%,38% 37%);animation:tea-star 2.1s ease-in-out infinite}
+.tea-twinkle:nth-of-type(4){left:6%;top:48%}
+.tea-twinkle:nth-of-type(5){left:24%;top:10%;width:3.9%;animation-delay:-.55s}
+.tea-twinkle:nth-of-type(6){right:6%;top:43%;width:4%;animation-delay:-1.2s}
+.tea-love{width:3.9%;aspect-ratio:1;top:24%;right:12%;background:#ef8976;rotate:42deg;opacity:0;animation:tea-heart 3.3s ease infinite}
+.tea-love::before,.tea-love::after{position:absolute;content:"";border-radius:50%;background:inherit;width:100%;height:100%;top:-50%;left:0}
+.tea-love::after{left:-50%;top:0}
+.tea-progress{width:84%;margin:0 auto;position:relative}
+.tea-track{height:clamp(16px,calc(var(--art-size)*.059),24px);border:2px solid #92542c;
+  background:#fffae1;box-shadow:0 3px 0 #ba744c7a,inset 0 2px #f6dbac,0 0 0 2px #fff0ce;
+  padding:2px;position:relative;border-radius:100px}
+.tea-fill{width:var(--progress);height:100%;border-radius:100px;background:linear-gradient(#cae884,#97c456 43%,#70a443 48%,#66913b);
+  transition:width .16s ease-out;overflow:hidden;position:relative}
+.tea-fill::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 39%,#fdffcb94,transparent 61%);
+  animation:tea-sheen 2.2s ease-in-out infinite}
+.tea-track>i{position:absolute;top:50%;left:var(--progress);width:11.8%;aspect-ratio:1;
+  transform:translate(-53%,-60%) rotate(7deg);transition:left .16s ease-out;
+  background:var(--leaf) center / contain no-repeat;filter:drop-shadow(0 2px 0 #ad743a52)}
+.tea-caption{display:flex;align-items:center;justify-content:center;gap:.5em;
+  margin-top:5.1%;font-size:clamp(14px,calc(var(--art-size)*.0455),18px);font-weight:700;
+  letter-spacing:.06em;text-shadow:0 1px #fff8d6,0 0 5px #fff9e5}
+#tea-percent{font:800 1.08em/1.1 "Trebuchet MS",sans-serif;color:#674222;letter-spacing:0;font-variant-numeric:tabular-nums}
+#tea-percent:empty{display:none}
+#tea-opening [hidden]{display:none!important}
+#tea-retry{cursor:pointer;min-height:42px;margin:12px 0 0;padding:.45em 1.75em;font-family:inherit;font-size:15px;font-weight:700;
+  color:#fffef3;background:linear-gradient(#92b95a,#557f35);border:2px solid #4a672c;box-shadow:inset 0 2px #d2eaa1,0 3px #45582d;border-radius:24px}
+#tea-opening[data-quiet] .tea-welcome{visibility:hidden}
+#tea-opening[data-returning]:not([data-quiet]) .tea-welcome{animation:tea-reveal .12s both}
+.tea-breeze{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tea-breeze i{position:absolute;left:10%;top:-25px;width:16px;height:11px;
+  background:linear-gradient(150deg,#fffcde,#f6ad81);border-radius:100% 20% 95% 10%;
+  animation:tea-fall 11s linear -3s infinite}
+.tea-breeze i:nth-child(2){left:83%;animation-delay:-8s;animation-duration:13s}
+.tea-breeze i:nth-child(3){left:64%;width:10px;height:7px;animation-delay:-10s}
+.tea-breeze i:nth-child(4){left:23%;animation-duration:15s;animation-delay:-13s}
+.tea-breeze i:nth-child(5){left:95%;width:21px;height:13px;animation-duration:10s;animation-delay:-5s}
+@keyframes tea-fall{0%{transform:translate(0,0) rotate(0)}30%{transform:translate(-4vw,32vh) rotate(104deg)}65%{transform:translate(3vw,69vh) rotate(247deg)}100%{transform:translate(-5vw,105vh) rotate(395deg)}}
+@keyframes tea-reveal{from{opacity:0}to{opacity:1}}
+@keyframes tea-float{50%{transform:translateY(-3%)}}
+@keyframes tea-sip{0%,78%{opacity:1}31%{opacity:0}}
+@keyframes tea-drink{0%,55%{opacity:0}31%{opacity:1}}
+@keyframes tea-smile{0%,78%{opacity:0}55%{opacity:1}}
+@keyframes tea-heart{0%,54%,86%,100%{opacity:0;transform:scale(.35)}62%,70%{opacity:1;transform:scale(1.1)}85%{transform:translate(-12px,-20px) scale(.9)}}
+@keyframes tea-steam{0%{opacity:0;transform:translate(0,10%) scale(.5)}35%{opacity:.94}100%{opacity:0;transform:translate(-50%,-95%) rotate(24deg)}}
+@keyframes tea-star{0%,100%{transform:scale(.65);opacity:.55}50%{opacity:1;transform:rotate(-15deg)}}
+@keyframes tea-sheen{from{transform:translateX(-82%)}to{transform:translateX(82%)}}
+@media(max-height:530px) and (orientation:landscape){
+  #tea-opening{--art-size:min(42vw,73vh,310px)}
+  .tea-welcome{display:grid;width:auto;grid-template-columns:var(--art-size) var(--art-size);align-items:center;column-gap:3vw}
+  .tea-cloud{grid-column:1;grid-row:1/3;margin:2% 0}
+  .tea-name{align-self:end}
+  .tea-progress{align-self:start;margin-top:11%}
+  .tea-caption{font-size:13px}
+  .tea-name h1{width:90%}
+}
+@media(prefers-reduced-motion:reduce){
+  #tea-opening *,#tea-opening *::before{animation:none!important;transition:none!important}
+}
+#tea-opening[data-still] *,#tea-opening[data-still] *::before{animation:none!important;transition:none!important}

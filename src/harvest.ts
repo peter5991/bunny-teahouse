@@ -1,5 +1,6 @@
 import './harvest.css'
 import { asset } from './assets'
+import type { Illustrations } from './illustrations'
 import { adjacent, CELLS, hints, play, POT, SIZE } from './core/board'
 import type { Board, Move, Turn, Wave } from './core/board'
 import { bunny, clamp, rules } from './core/catalog'
@@ -156,7 +157,7 @@ export class Harvest {
   private lastPrice = ''
   private lastStats = ''
 
-  constructor(host: HTMLElement, private readonly api: HarvestAPI) {
+  constructor(host: HTMLElement, private readonly api: HarvestAPI, images?: Illustrations) {
     host.innerHTML = template()
     this.root = host.querySelector('.hv')!
     this.grid = this.query('.hv-grid')
@@ -167,6 +168,8 @@ export class Harvest {
     this.peers = Array.from(this.root.querySelectorAll<HTMLButtonElement>('[data-peer]'))
       .sort((a,b) => Number(a.dataset.peer) - Number(b.dataset.peer))
     this.tiles = [...rules.tiles, rules.special].map(id => {
+      const ready=images?.get(id)
+      if (ready) return ready
       const sprite = new Image()
       sprite.onload = () => { this.dirty = true }
       sprite.src = asset(id)
@@ -886,5 +889,3 @@ export class Harvest {
     ctx.restore()
   }
 }
-
-

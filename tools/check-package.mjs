@@ -23,6 +23,24 @@ await collect()
 const files=new Map([...pages].sort(([a],[b])=>a<b?-1:1))
 const html=await readFile(join(root,'release','兔兔茶屋.html'),'utf8')
 assert.equal(standalone(files)===html,true,'single-file version must contain exactly the packaged game')
+// The welcome scene must be printable from the HTML response alone. A
+// render-blocking link or a missing glyph would leave a slow phone blank.
+const online=files.get('index.html').toString('utf8')
+const entry=online.match(/<style id="tea-opening-css">([\s\S]*?)<\/style>/)?.[1]
+assert(entry&&entry.includes('@keyframes tea-drink')&&entry.includes('prefers-reduced-motion'))
+assert(online.includes('id="tea-opening"')&&online.indexOf('id="tea-opening"')<online.indexOf('id="app"'))
+assert(online.includes('role="progressbar"')&&online.includes('aria-busy="true"'))
+assert(online.match(/<link rel="stylesheet"[^>]*media="print"[^>]*>/))
+const art=new Map([...entry.matchAll(/--([\w-]+):url\("([^"]+)"\)/g)].map(m=>[m[1],m[2]]))
+for(const id of ['sky','mist-ready','mist-action','mist-done','table','leaf','blossom','tea-title']){
+  const data=art.get(id)
+  assert(data,id)
+  assert(data.startsWith('data:image/'))
+  const pic=await sharp(Buffer.from(data.split(',')[1],'base64')).metadata()
+  assert(pic.width>0&&pic.height>0)
+}
+assert(online===files.get('island.html').toString('utf8'))
+assert(html.includes('id="tea-opening-css"')&&!html.includes('id="tea-game-css"'))
 const embedded=JSON.parse(html.match(/window\.__TEA_ASSETS__=(\{.*?\})<\/script>/s)[1])
 assert(html.includes('zcool-kuaile-ofl'))
 assert(!/<script[^>]+\bsrc=/i.test(html))
@@ -46,10 +64,16 @@ const cache=new Map()
 const {server,url}=await serve({dist,port:0})
 const worker=await bytes('sw.js')
 let bundleKey
+let isUpdate=false
 const caches={
   async open(key){
     bundleKey=key
     return {async addAll(requests){
+      for(const req of requests){
+        const reusable=!isUpdate&&/\.(?:webp|woff2)$/.test(req.url)
+        assert.equal(req.cache,reusable?'default':'reload',req.url)
+      }
+      if(isUpdate)return
       for (let i=0;i<requests.length;i+=6)await Promise.all(requests.slice(i,i+6).map(async req=>{
         const response=await fetch(req)
         assert.equal(response.status,200,req.url)
@@ -83,6 +107,9 @@ try {
   await handle('activate')
   assert(controlled)
   assert.equal(cache.size,files.size)
+  isUpdate=true
+  self.registration.active={}
+  await handle('install')
 }finally{
   server.closeAllConnections()
   await new Promise(resolve=>server.close(resolve))
@@ -100,6 +127,5 @@ for (const path of ['audio/bgm.mp3','audio/spring.mp3','audio/fx.wav']){
   assert.equal((await offline(path,{Range:'bytes=99999999-'})).status,416)
 }
 assert.equal(await offline('missing.img'),undefined)
-console.log('OK · '+images+' images · '+Object.keys(embedded).length+' embedded images/audio · '+cache.size+' HTTP and offline cache matches · 3 range checks')
+console.log('OK · '+images+' images · '+art.size+' inline welcome assets · '+Object.keys(embedded).length+' embedded images/audio · '+cache.size+' HTTP and offline cache matches · 3 range checks')
 console.log('PWA '+bundleKey.split('|').pop()+' · single file '+(Buffer.byteLength(html)/1048576).toFixed(2)+' MiB')
-

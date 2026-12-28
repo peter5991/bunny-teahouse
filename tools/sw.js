@@ -8,8 +8,13 @@ const urls = new Set(paths.map(path => new URL(path, root).href))
 self.addEventListener('install', event => {
   // addAll is atomic. An incomplete download cannot displace the working version.
   // Wait for old tabs to close before activating a new bundle.
+  // On first install the decoded scenery is already in the browser's HTTP
+  // cache. Reuse fresh images and revalidate unversioned art on upgrades.
+  const upgrading = Boolean(self.registration.active)
   event.waitUntil(caches.open(version).then(cache =>
-    cache.addAll([...urls].map(url => new Request(url, { cache: 'reload' })))))
+    cache.addAll([...urls].map(url => new Request(url, {
+      cache: !upgrading && /\.(?:webp|woff2)$/.test(url) ? 'default' : 'reload',
+    })))))
 })
 
 self.addEventListener('activate', event => {

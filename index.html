@@ -19,10 +19,78 @@
   <link rel="icon" type="image/png" href="./img/icon-192.png">
   <link rel="apple-touch-icon" href="./img/icon-192.png">
   <title>兔兔茶屋 · 云上茶岛</title>
+  <noscript><style>#tea-opening,#app,#sky{display:none!important}</style></noscript>
 </head>
 <body>
+  <section id="tea-opening" aria-label="正在准备兔兔茶屋">
+    <div class="tea-breeze" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="tea-welcome">
+      <div class="tea-name">
+        <h1>兔兔茶屋</h1>
+        <div><i></i>云上茶岛<i></i></div>
+      </div>
+      <div class="tea-cloud" aria-hidden="true">
+        <svg viewBox="0 0 340 115" fill="none">
+          <path d="M51 80C15 89 3 55 30 44C40 25 63 26 82 30C98 3 136 8 150 16C166 0 219 -5 244 24C266 15 298 23 301 41C333 42 340 78 295 81C280 108 240 100 221 95C198 115 146 115 126 98C98 110 59 106 51 80Z" fill="#f9ce93" stroke="#c28c55" stroke-width="2"/>
+          <path d="M54 73C14 81 8 49 31 45C42 24 68 29 82 32C97 7 133 9 150 18C179 -6 222 2 244 26C268 15 297 25 300 44C331 44 334 72 295 76C273 99 246 93 220 88C192 106 147 103 127 90C75 103 63 88 54 73Z" fill="#fff4d3"/>
+          <path d="M35 52C38 32 64 28 83 33C95 8 131 10 151 19C180 -5 224 4 243 28C265 17 297 25 298 45C311 44 321 51 320 56C297 48 278 49 258 62C225 47 202 55 186 68C155 49 135 54 121 59C99 43 59 44 35 52Z" fill="#fffdf0"/>
+          <path d="M53 74Q63 70 65 61M128 91Q117 85 119 78M278 62Q282 73 295 75M228 83Q218 94 201 96" stroke="#f1cf9d" stroke-linecap="round" stroke-width="3"/>
+          <ellipse cx="120" cy="55" rx="55" ry="11" fill="#e4b475" opacity=".5"/>
+          <ellipse cx="218" cy="50" rx="51" ry="14" fill="#e4b475" opacity=".55"/>
+        </svg>
+        <div class="tea-table"><i></i><i></i><i></i></div>
+        <div class="tea-mist"><i></i><i></i><i></i></div>
+        <div class="tea-flower"></div>
+        <div class="tea-twinkle"></div><div class="tea-twinkle"></div><div class="tea-twinkle"></div>
+        <div class="tea-love"></div>
+      </div>
+      <div class="tea-progress">
+        <div class="tea-track" role="progressbar" aria-label="加载游戏资源" aria-valuemin="0" aria-valuemax="100">
+          <div class="tea-fill"></div><i></i>
+        </div>
+        <div class="tea-caption">
+          <span role="status" id="tea-message">正在唤醒茶屋</span>
+          <b aria-hidden="true" id="tea-percent"></b>
+        </div>
+        <button type="button" id="tea-retry" hidden>重新加载</button>
+      </div>
+    </div>
+  </section>
+  <script>
+    // This part works even when the game bundle is offline or still in transit.
+    ;(function(){
+      var box=document.getElementById('tea-opening'),retry=document.getElementById('tea-retry')
+      try {
+        if(window.__TEA_ASSETS__ || localStorage.getItem('bunny-teahouse.opened')==='1' || navigator.serviceWorker?.controller){
+          box.dataset.returning='yes'
+          box.setAttribute('data-quiet','')
+          setTimeout(function(){box.removeAttribute('data-quiet')},250)
+        }else if(!localStorage.getItem('bunny-teahouse.save')){
+          // A new garden always starts in daylight. Overlap its largest
+          // image with the script download, without guessing an old save's light.
+          var scene=document.createElement('link')
+          scene.rel='preload'
+          scene.as='image'
+          scene.href='./img/world-meadow.webp'
+          document.head.appendChild(scene)
+        }
+      }catch(e){}
+      retry.onclick=function(){location.reload()}
+      function unavailable(){
+        if(!box.isConnected || box.dataset.stage)return
+        document.getElementById('tea-message').textContent='连接有点慢，请检查网络'
+        retry.hidden=false
+      }
+      var bundle=document.querySelector('script[type="module"][src]')
+      if(bundle){
+        bundle.addEventListener('error',unavailable)
+        if(bundle.dataset.failed)unavailable()
+      }
+      setTimeout(unavailable,15000)
+    })()
+  </script>
   <div id="sky" aria-hidden="true"></div>
-  <main id="app" aria-label="兔兔茶屋">
+  <main id="app" aria-label="兔兔茶屋" inert aria-busy="true">
     <section id="yard" aria-label="庭院">
       <canvas id="island" aria-label="拖动空地环游茶岛，滚轮或双指缩放，触摸兔兔，拖动家具靠近解锁小剧场"></canvas>
       <div id="hud"></div>

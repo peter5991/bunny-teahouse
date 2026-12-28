@@ -8,19 +8,25 @@ import { souvenir } from './souvenir'
 import { registerOffline, asset, jpegFile, downloadFile } from './assets'
 import { TeaAudio } from './audio'
 import { Island, currentLight } from './island'
+import { Illustrations } from './illustrations'
+import { Opening } from './opening'
 import { Harvest } from './harvest'
 import { type Care, type Settings, accrue, advance, arrange, available, buy, care, careWait, commit, discover,
   improve, keepLetter, layout, settle, upgrade, upgradeCost, rate, order, orderHelps, reunionReady, collectStamp, relocate } from './core/game'
 import { place, type Point } from './core/layout'
 import { bunny, combo, prop, stages, type Combo } from './core/catalog'
 import { KEY, load, save, stale, Album, snapshot, backupText, dateText, importSave, MAX_BACKUP, parseBackup, preImport } from './persistence'
-import { img, mainHUD, goalHUD, num, svg, button, cost } from './ui'
+import { img, mainHUD, goalHUD, goal, num, svg, button, cost } from './ui'
 import { panel } from './panels'
 import { poses, showGroup } from './reunion'
 
 const el=(id:string)=>document.getElementById(id)!
 const app=el('app'),yard=el('yard'),hud=el('hud'),veil=el('veil'),sheet=el('sheet'),game=el('harvest')
 const loaded=load(), s=loaded.s
+const opening=new Opening()
+const images=new Illustrations()
+let island:Island,harvest:Harvest
+let ready=false
 let incoming:typeof s|undefined
 let offline=loaded.offline
 let last=performance.now(), lastGoal='',lastStory='', lastLight='',lastSave=0, toastTimer=0
@@ -38,8 +44,9 @@ function invalidMoney(kind='carrot',price=0){
 const sound=(id:string,level?:number)=>audio.play(id,level)
 let elsewhere=false
 const updateSound=()=>audio.set(s.settings.muted||elsewhere,!document.hidden&&!elsewhere,playing)
-for(const k of ['pointerdown','pointerup','keydown'])window.addEventListener(k,()=>audio.unlock(),{passive:true,capture:true})
-el('sky').style.backgroundImage='url("'+asset('sky')+'")'
+for(const k of ['pointerdown','pointerup','keydown'])window.addEventListener(k,()=>{
+  if(ready)audio.unlock()
+},{passive:true,capture:true})
 function notify(text:string,duration=2300) {
   clearTimeout(toastTimer)
   const toast=el('toast')
@@ -60,7 +67,7 @@ function pauseOldTab() {
   reload.onclick=()=>location.reload()
   reload.focus()
 }
-window.addEventListener('storage',e=>{if(e.key===KEY&&stale())pauseOldTab()})
+window.addEventListener('storage',e=>{if(ready&&e.key===KEY&&stale())pauseOldTab()})
 function updateSaveStatus(){
   const status=sheet.querySelector<HTMLElement>('#save-status')
   if(!status)return
@@ -82,7 +89,7 @@ function persist(explicit=false) {
   }
   updateSaveStatus()
 }
-const island=new Island(el('island') as HTMLCanvasElement,s,{
+const createIsland=()=>new Island(el('island') as HTMLCanvasElement,s,{
   tap(hit,p) {
     if(island.tour){island.endTour();sync();return}
     if(quiet){setQuiet(false);return}
@@ -118,7 +125,7 @@ const island=new Island(el('island') as HTMLCanvasElement,s,{
     if(tip.textContent!==text)tip.textContent=text
     hud.classList.toggle('moving',!!text)
   }
-})
+},images)
 function chooseGarden(id:number){
   if(id===s.visiting||!s.rooms[id])return
   s.visiting=id
@@ -126,14 +133,14 @@ function chooseGarden(id:number){
   renderHUD()
   persist()
 }
-const harvest=new Harvest(game,{
+const createHarvest=()=>new Harvest(game,{
   read:()=>({board:s.board,tea:s.tea,moon:currentLight(s)==="moon",boost:s.boost,helper:s.helper,auto:s.settings.auto,
     reduced:s.settings.reduced,companions:available(s).map(b=>b.id),order:order(s)}),
   commit(turn) { commit(s,turn);persist() },
   upgrade(kind) {const result=upgrade(s,kind);persist();return result},
   toggle(){s.settings.auto=!s.settings.auto;persist()},
   back:()=>screen(false), sound, notify,
-})
+},images)
 function screen(next:boolean){
   if(playing===next)return
   el('toast').hidden=true
@@ -543,6 +550,7 @@ function perform(action:string){
   renderHUD()
 }
 app.addEventListener('click',e=>{
+  if(!ready)return
   const entry=(e.target as Element).closest<HTMLElement>('[data-do]')
   if(entry&&!playing){
     if(!['snap','harvest','advance','care','play','arrange'].includes(entry.dataset.do!.split(':')[0]))sound('tap')
@@ -550,7 +558,7 @@ app.addEventListener('click',e=>{
   }else if(e.target===veil)close()
 })
 window.addEventListener('keydown',e=>{
-  if(elsewhere)return
+  if(!ready||elsewhere)return
   if(island.finishArrival())sync()
   if(!playing&&!active()&&!capturing&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
     const step=e.repeat?25:58
@@ -610,16 +618,32 @@ function resume(){
   if(playing)harvest.refresh()
   else renderHUD()
 }
-document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume())
-window.addEventListener('pagehide',suspend)
-window.addEventListener('pageshow',resume)
-setInterval(tick,200)
-if(!s.view&&!loaded.warning&&offline.sec<45)island.arrive()
-renderHUD()
-persist()
-updateSound()
-if(loaded.warning)notify(loaded.warning,5000)
-if(offline.sec>=45)show('offline')
-registerOffline()
-
-
+async function start(){
+  await opening.prepare(s,goal(s).icon,offline.sec>=45,images)
+  el('sky').style.backgroundImage='url("'+asset('sky')+'")'
+  island=createIsland()
+  island.pause(true)
+  harvest=createHarvest()
+  if(!s.view&&!loaded.warning&&offline.sec<45)island.arrive()
+  renderHUD()
+  await opening.reveal(hud)
+  if(stale()){pauseOldTab();return}
+  island.pause(false)
+  ready=true
+  app.inert=false
+  app.removeAttribute('aria-busy')
+  suspended=false
+  last=performance.now()
+  persist()
+  updateSound()
+  if(loaded.warning)notify(loaded.warning,5000)
+  if(offline.sec>=45)show('offline')
+  document.addEventListener('visibilitychange',()=>document.hidden?suspend():resume())
+  window.addEventListener('pagehide',suspend)
+  window.addEventListener('pageshow',resume)
+  if(document.hidden)suspend()
+  setInterval(tick,200)
+  images.preload(s)
+  registerOffline()
+}
+void start().catch(()=>opening.failed())

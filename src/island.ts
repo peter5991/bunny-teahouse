@@ -1,7 +1,8 @@
-import { asset } from './assets'
+import { art, currentLight, Illustrations } from './illustrations'
+export { currentLight } from './illustrations'
 import { Actors, type Actor } from './core/actors'
 import { drawing } from './core/poses'
-import { type Care, type Game, layout, visitors, available } from './core/game'
+import { type Care, type Game, layout, visitors } from './core/game'
 import { clamp, prop, stages, type Combo } from './core/catalog'
 import { pairs, distance, type Point, type Layout } from './core/layout'
 import { Camera, WORLD_HEIGHT as H, WORLD_WIDTH as W } from './core/camera'
@@ -13,7 +14,6 @@ import { arrivalPose, arrivalSeconds, exploredPlot, portraitPose } from './core/
 
 const UNIT=.49
 const local=(p:Point)=>({x:p.x/UNIT,y:p.y/UNIT})
-const art=(s:Game)=>'world-'+({day:'meadow',moon:'moon',sunset:'dusk'}[currentLight(s)])
 type Float = Point & {icon:string,text:string,start:number}
 const tau = Math.PI*2
 const sizes:Record<string,number>={
@@ -21,38 +21,10 @@ const sizes:Record<string,number>={
   bake:114, picnic:87, stars:136, plums:155, library:90, postcard:91, festival:117, moon:88,
 }
 const seed=(i:number)=>Math.abs(Math.sin(541.176*i+0.3)*10000)%1
-export const currentLight=(s:Game)=>{
-  if(s.settings.light!=='auto')return s.settings.light
-  const h=new Date().getHours()
-  return h<6||h>=19?'moon':h>=16?'sunset':'day'
-}
-class Illustrations {
-  map=new Map<string,HTMLImageElement>()
-  get(id:string) {
-    let img=this.map.get(id)
-    if(!img) {
-      img=new Image()
-      img.src=asset(id)
-      this.map.set(id,img)
-    }
-    return img.complete && img.naturalWidth?img:undefined
-  }
-  preload(s:Game) {
-    this.get(art(s))
-    for(const l of Object.values(s.rooms))Object.keys(l).forEach(k=>this.get(k))
-    for(const v of visitors)if(v.stage<=s.stage)this.get(v.id)
-    for(const b of available(s))this.get(b.id)
-    for(const key of ['heart','letter','leaf','sleep','blossom','sky','compass'])this.get(key)
-    for(const b of available(s))for(const suffix of ['-idle','-happy','-feed','-crouch','-leap','-land','-ready','-action','-done'])this.get(b.id+suffix)
-    for(const p of plots)this.get('stamp'+p.id)
-    for(const name of ['meadow','moon','dusk'])this.get('world-'+name)
-  }
-}
 export class Island {
   actors=new Actors()
   camera=new Camera()
   full=false
-  private imgs=new Illustrations()
   private ctx: CanvasRenderingContext2D
   private clock=0
   private controls:WorldInput
@@ -167,7 +139,7 @@ export class Island {
   get location(){
     return this.target??exploredPlot(this.camera)
   }
-  constructor(private canvas:HTMLCanvasElement, private s:Game, api:Controls){
+  constructor(private canvas:HTMLCanvasElement, private s:Game, api:Controls, private imgs=new Illustrations()){
     this.ctx=canvas.getContext('2d',{alpha:false})!
     this.controls=new WorldInput(canvas,s,this.camera,{
       ...api,active:()=>this.live&&!this.paused,quiet:()=>this.eye||!!this.tour,full:()=>this.full,
@@ -176,7 +148,9 @@ export class Island {
       pick:p=>this.pick(p),inspect:p=>this.roam(closestPlot(p).id)
     })
     this.resize()
-    this.reset()
+    // The main entry supplies a decoded pool. Wait until its first paint
+    // before requesting alternate lighting and animation frames.
+    this.reset(!this.imgs.map.size)
     new ResizeObserver(()=>this.resize()).observe(canvas)
     this.request=requestAnimationFrame(this.frame)
   }
@@ -201,12 +175,12 @@ export class Island {
       if(Math.abs(p.x-center.x)<Math.max(radius,w*.505)&&Math.abs(p.y-center.y)<Math.max(radius,h*.515))return this.rects[i]
     }
   }
-  reset(){
+  reset(preload=true){
     this.cancel()
     this.arrival=undefined
     this.endTour()
     this.invited=undefined
-    this.imgs.preload(this.s)
+    if(preload)this.imgs.preload(this.s)
     this.actors.reset(this.s,this.clock)
     this.floats=[]
     this.focus=undefined
@@ -367,7 +341,7 @@ export class Island {
         this.controls.tick(delta)
         if(!this.controls.drag){
           this.clock+=delta
-          if(this.arrival!==undefined&&(this.imgs.get(art(this.s))||this.clock>1.5)){
+          if(this.arrival!==undefined&&this.imgs.get(art(this.s))){
             this.arrival+=delta
             if(this.arrival>=arrivalSeconds)this.arrival=undefined
           }
